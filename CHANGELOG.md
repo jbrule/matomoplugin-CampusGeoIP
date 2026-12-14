@@ -1,5 +1,7 @@
 ## Changelog
 
+# 6.0.0 
+Matomo 6 Compatible.
 
 # 5.0.3
 Documentation fixes by @textagroup

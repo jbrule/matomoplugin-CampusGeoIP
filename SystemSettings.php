@@ -30,7 +30,8 @@ class SystemSettings extends \Piwik\Settings\Plugin\SystemSettings
 
   protected function init()
   {
-    $this->title = ' Campus Geo IP';
+    $this->title = 'Campus Geo IP';
+    $this->description = 'See documentation regarding how to populate the campus geoip data';
 
     $geoIpAdminEnabled = UserCountry::isGeoLocationAdminEnabled();
     $this->fallbackOptions['default'] = 'Default';
@@ -47,6 +48,7 @@ class SystemSettings extends \Piwik\Settings\Plugin\SystemSettings
     if (count($this->fallbackOptions) > 0 ){
       $this->useFallback = $this->makeSetting('fallback', 'default', FieldConfig::TYPE_STRING, function (FieldConfig $field) {
         $field->title = 'Fallback location provider';
+        $field->introduction = 'See plugin documentation (https://github.com/jbrule/matomoplugin-CampusGeoIP) for instruction on how to populate GeoIP database';
         $field->uiControl = FieldConfig::UI_CONTROL_RADIO;
         $field->availableValues = $this->fallbackOptions;
         $field->description = 'Choose an alternative location provider if the IP address was not found in campus range.';
